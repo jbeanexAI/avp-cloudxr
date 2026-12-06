@@ -17,9 +17,11 @@
 		CCB65F58BA0DB89CE144C5AB /* DataChannelView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 91393CCEFED54F39970EE4CA /* DataChannelView.swift */; };
 		D59E14C385B85D57F3C6807A /* PersonaCamera.swift in Sources */ = {isa = PBXBuildFile; fileRef = C038548C59176CDE0C798426 /* PersonaCamera.swift */; };
 		DA92F6BE7F20CD69B05FA358 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = F105C187EC91E4B9949BA4A8 /* Assets.xcassets */; };
+		DAAF55993EC9D345F87D5064 /* ControllerInputChannel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2736E3D9754BFC818D3AF161 /* ControllerInputChannel.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
+		2736E3D9754BFC818D3AF161 /* ControllerInputChannel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ControllerInputChannel.swift; sourceTree = "<group>"; };
 		3322EAAF5CF8B6B792B10D82 /* App.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = App.swift; sourceTree = "<group>"; };
 		5422E8AD99C1973FF133D8DE /* Base.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Base.xcconfig; sourceTree = "<group>"; };
 		815419EE80A8A6BDDA9EC6EE /* ImmersiveView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ImmersiveView.swift; sourceTree = "<group>"; };
@@ -79,6 +81,7 @@
 				F105C187EC91E4B9949BA4A8 /* Assets.xcassets */,
 				D7F4494929327688A0632453 /* AVPStream.entitlements */,
 				B675D744E09D8AAF70A4CDF3 /* ContentView.swift */,
+				2736E3D9754BFC818D3AF161 /* ControllerInputChannel.swift */,
 				91393CCEFED54F39970EE4CA /* DataChannelView.swift */,
 				815419EE80A8A6BDDA9EC6EE /* ImmersiveView.swift */,
 				D815C680D211AE7225D2A20C /* Info.plist */,
@@ -163,6 +166,7 @@
 				670DDF8FDB0C0E37A2A2F4F2 /* App.swift in Sources */,
 				4E9A4C9D239A52B196CE2E28 /* AppModel.swift in Sources */,
 				3C250BA71139A5196BBA0B1F /* ContentView.swift in Sources */,
+				DAAF55993EC9D345F87D5064 /* ControllerInputChannel.swift in Sources */,
 				CCB65F58BA0DB89CE144C5AB /* DataChannelView.swift in Sources */,
 				B80F272B4087410C186C9EB6 /* FaceCaptureServer.swift in Sources */,
 				B9CD2568116C7B516E596CCF /* ImmersiveView.swift in Sources */,

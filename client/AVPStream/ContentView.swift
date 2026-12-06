@@ -144,7 +144,28 @@ private struct SessionConfigurationView: View {
             Tab("Face", systemImage: "face.smiling") {
                 FaceSettingsView()
             }
+            Tab("Controllers", systemImage: "gamecontroller") {
+                ControllerSettingsView()
+            }
         }
+    }
+}
+
+private struct ControllerSettingsView: View {
+    @Environment(ControllerInputChannel.self) var controllerInput
+    @AppStorage(ControllerInputChannel.enabledKey) private var enabled = true
+
+    var body: some View {
+        Form {
+            Toggle("Send grip touch, Options, Create and battery to SteamVR", isOn: $enabled)
+            Text("CloudXR doesn't stream these from the PS VR2 Sense controllers, so the app reads them and sends them "
+                 + "to the SteamVR driver, which also curls the fingers on grip touch.")
+                .font(.footnote)
+                .foregroundStyle(.secondary)
+            LabeledContent("Controllers seen", value: controllerInput.controllersStatus)
+            LabeledContent("SteamVR driver", value: controllerInput.channelStatus)
+        }
+        .padding()
     }
 }
 

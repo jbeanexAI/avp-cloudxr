@@ -3,4 +3,5 @@
 	url = https://github.com/apple/StreamingSession.git
 [submodule "vendor/OpenVR-CloudXR"]
 	path = vendor/OpenVR-CloudXR
-	url = https://github.com/mbucchia/OpenVR-CloudXR.git
+	url = https://github.com/jbeanexAI/OpenVR-CloudXR.git
+	branch = avp

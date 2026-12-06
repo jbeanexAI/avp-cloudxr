@@ -9,12 +9,12 @@ using NVIDIA CloudXR on the PC. Separate from, and installed alongside, an ALVR 
 | --- | --- |
 | visionOS app (Foveated Streaming client) | `client/` in this repo, built in Xcode with a paid Apple Developer account (the `com.apple.developer.foveated-streaming-session` capability) |
 | Session endpoint (Bonjour discovery, QR pairing, starts CloudXR) | [apple/StreamingSession](https://github.com/apple/StreamingSession) Windows sample, pinned submodule, built by CI |
-| SteamVR driver (SteamVR games and Lighthouse devices keep working) | [mbucchia/OpenVR-CloudXR](https://github.com/mbucchia/OpenVR-CloudXR), pinned submodule, built by CI |
+| SteamVR driver (SteamVR games and Lighthouse devices keep working) | [jbeanexAI/OpenVR-CloudXR](https://github.com/jbeanexAI/OpenVR-CloudXR/tree/avp) branch `avp`: [mbucchia/OpenVR-CloudXR](https://github.com/mbucchia/OpenVR-CloudXR) plus a PS VR2 Sense finger skeleton and the controller input that AVP Stream sends. Pinned submodule, built by CI |
 | CloudXR runtime and Stream Manager | NVIDIA NGC, downloaded by the PC installer (pinned versions and SHA-256 in `deps.json`) |
 
-Nothing third-party is committed here: the submodules point at upstream, CI builds them, and the
-[releases](../../releases) carry only those builds. NVIDIA's runtime files are removed from the driver package and the
-installer adds them from NVIDIA's own download.
+Nothing third-party is committed here: the submodules point at upstream (the SteamVR driver at a fork carrying the
+changes above), CI builds them, and the [releases](../../releases) carry only those builds. NVIDIA's runtime files are
+removed from the driver package and the installer adds them from NVIDIA's own download.
 
 ## Build
 
@@ -67,6 +67,14 @@ Space Calibrator needs its own calibration in this mode, since CloudXR's trackin
 
 While streaming, AVP Stream serves the Persona camera the same way the ALVR fork's face capture does (port 9960,
 Bonjour `_alvrface._tcp`), so the desktop face tracker and VRCFaceTracking work unchanged. Toggle it in the Face tab.
+
+## PS VR2 Sense extras
+
+CloudXR streams the Sense controllers as Oculus Touch controllers, without grip touch, Options, Create or battery
+levels. AVP Stream reads those with GameController and sends them to the SteamVR driver over a Foveated Streaming
+message channel (Controllers tab, on by default); the driver also infers a finger skeleton from the touch sensors, so
+VRChat curls the fingers. The driver's SteamVR settings `enable_controller_skeleton` and `enable_headset_input` turn
+either part off.
 
 ## Status
 

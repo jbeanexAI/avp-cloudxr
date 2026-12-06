@@ -4,6 +4,15 @@
 <dict>
 	<key>CFBundleIdentifier</key>
 	<string>$(PRODUCT_BUNDLE_IDENTIFIER)</string>
+	<key>GCSupportedGameControllers</key>
+	<array>
+		<dict>
+			<key>ProfileName</key>
+			<string>SpatialGamepad</string>
+		</dict>
+	</array>
+	<key>GCSupportsControllerUserInteraction</key>
+	<true/>
 	<key>NSAccessoryTrackingUsageDescription</key>
 	<string>Streams connected game controllers and trackable accessories.</string>
 	<key>NSBonjourServices</key>

@@ -16,6 +16,6 @@
   },
   "submodules": {
     "vendor/StreamingSession": "apple/StreamingSession 1.1.0 (b8a3b75), the session-management endpoint (Bonjour, QR pairing, starts CloudXR)",
-    "vendor/OpenVR-CloudXR": "mbucchia/OpenVR-CloudXR 1d40058, SteamVR driver that bridges SteamVR to the CloudXR OpenXR runtime"
+    "vendor/OpenVR-CloudXR": "jbeanexAI/OpenVR-CloudXR avp c64128a (mbucchia/OpenVR-CloudXR 1d40058 plus a PSVR2 Sense finger skeleton and controller input from AVP Stream), SteamVR driver that bridges SteamVR to the CloudXR OpenXR runtime"
   }
 }
