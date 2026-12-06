@@ -1,0 +1,9 @@
+// App identity. Put your own signing identity in Override.xcconfig next to this file (git-ignored):
+//   DEVELOPMENT_TEAM = <your team ID>
+//   APP_BUNDLE_ID = <your reverse-DNS bundle ID>
+//   APP_DISPLAY_NAME = <name on the Home View>
+// Foveated Streaming needs a paid Apple Developer account (com.apple.developer.foveated-streaming-session).
+APP_BUNDLE_ID = org.example.avpstream
+APP_DISPLAY_NAME = AVP Stream
+DEVELOPMENT_TEAM =
+#include? "Override.xcconfig"
