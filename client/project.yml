@@ -3,7 +3,7 @@
 name: AVPStream
 options:
   deploymentTarget:
-    visionOS: "26.4"
+    visionOS: "27.0"
   createIntermediateGroups: true
 targets:
   AVPStream:
