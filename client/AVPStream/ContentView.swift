@@ -141,6 +141,24 @@ private struct SessionConfigurationView: View {
             Tab("Data Channels", systemImage: "fibrechannel") {
                 DataChannelView(session: session)
             }
+            Tab("Face", systemImage: "face.smiling") {
+                FaceSettingsView()
+            }
         }
+    }
+}
+
+private struct FaceSettingsView: View {
+    @AppStorage("faceCapture") private var faceCapture = true
+
+    var body: some View {
+        Form {
+            Toggle("Face tracking for VRCFaceTracking", isOn: $faceCapture)
+            Text("While streaming, the Persona camera is served on port 9960 (Bonjour _alvrface._tcp) to the desktop "
+                 + "face tracker on the PC, which drives VRCFaceTracking. Applies the next time the stream starts.")
+                .font(.footnote)
+                .foregroundStyle(.secondary)
+        }
+        .padding()
     }
 }

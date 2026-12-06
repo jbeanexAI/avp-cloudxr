@@ -12,8 +12,10 @@
 		4E9A4C9D239A52B196CE2E28 /* AppModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8399D743CFF8B33C9502AB70 /* AppModel.swift */; };
 		670DDF8FDB0C0E37A2A2F4F2 /* App.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3322EAAF5CF8B6B792B10D82 /* App.swift */; };
 		919AB1544C93B89B4C90D955 /* Logger.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8601B5AB47167D536EC8F82B /* Logger.swift */; };
+		B80F272B4087410C186C9EB6 /* FaceCaptureServer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 99DDBF67AB74ABA1A45CEF26 /* FaceCaptureServer.swift */; };
 		B9CD2568116C7B516E596CCF /* ImmersiveView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 815419EE80A8A6BDDA9EC6EE /* ImmersiveView.swift */; };
 		CCB65F58BA0DB89CE144C5AB /* DataChannelView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 91393CCEFED54F39970EE4CA /* DataChannelView.swift */; };
+		D59E14C385B85D57F3C6807A /* PersonaCamera.swift in Sources */ = {isa = PBXBuildFile; fileRef = C038548C59176CDE0C798426 /* PersonaCamera.swift */; };
 		DA92F6BE7F20CD69B05FA358 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = F105C187EC91E4B9949BA4A8 /* Assets.xcassets */; };
 /* End PBXBuildFile section */
 
@@ -25,7 +27,9 @@
 		8601B5AB47167D536EC8F82B /* Logger.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Logger.swift; sourceTree = "<group>"; };
 		91393CCEFED54F39970EE4CA /* DataChannelView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DataChannelView.swift; sourceTree = "<group>"; };
 		98D6336A9741AC75DCA4D60A /* ReceiverModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReceiverModel.swift; sourceTree = "<group>"; };
+		99DDBF67AB74ABA1A45CEF26 /* FaceCaptureServer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FaceCaptureServer.swift; sourceTree = "<group>"; };
 		B675D744E09D8AAF70A4CDF3 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
+		C038548C59176CDE0C798426 /* PersonaCamera.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PersonaCamera.swift; sourceTree = "<group>"; };
 		D7F4494929327688A0632453 /* AVPStream.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = AVPStream.entitlements; sourceTree = "<group>"; };
 		D815C680D211AE7225D2A20C /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
 		DC83032BD419FE0E51B866E3 /* AVPStream.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = AVPStream.app; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -33,6 +37,15 @@
 /* End PBXFileReference section */
 
 /* Begin PBXGroup section */
+		250F70EDB27A275F06626F4E /* FaceCapture */ = {
+			isa = PBXGroup;
+			children = (
+				99DDBF67AB74ABA1A45CEF26 /* FaceCaptureServer.swift */,
+				C038548C59176CDE0C798426 /* PersonaCamera.swift */,
+			);
+			path = FaceCapture;
+			sourceTree = "<group>";
+		};
 		3CA47D92312243B574A68F8E /* Products */ = {
 			isa = PBXGroup;
 			children = (
@@ -71,6 +84,7 @@
 				D815C680D211AE7225D2A20C /* Info.plist */,
 				8601B5AB47167D536EC8F82B /* Logger.swift */,
 				98D6336A9741AC75DCA4D60A /* ReceiverModel.swift */,
+				250F70EDB27A275F06626F4E /* FaceCapture */,
 			);
 			path = AVPStream;
 			sourceTree = "<group>";
@@ -150,8 +164,10 @@
 				4E9A4C9D239A52B196CE2E28 /* AppModel.swift in Sources */,
 				3C250BA71139A5196BBA0B1F /* ContentView.swift in Sources */,
 				CCB65F58BA0DB89CE144C5AB /* DataChannelView.swift in Sources */,
+				B80F272B4087410C186C9EB6 /* FaceCaptureServer.swift in Sources */,
 				B9CD2568116C7B516E596CCF /* ImmersiveView.swift in Sources */,
 				919AB1544C93B89B4C90D955 /* Logger.swift in Sources */,
+				D59E14C385B85D57F3C6807A /* PersonaCamera.swift in Sources */,
 				3181347EF28C071BC624264D /* ReceiverModel.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;

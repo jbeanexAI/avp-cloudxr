@@ -5,39 +5,32 @@ import RealityKit
 
 struct ImmersiveView: View {
     @Environment(AppModel.self) var appModel
-
-    @State private var dragOffset: Size3D = .zero
-    @State private var prevOffset: Size3D = .zero
-
-    @State private var entity: ModelEntity = {
-        var blue = UnlitMaterial(color: .init(red: 0, green: 0, blue: 1, alpha: 1))
-        blue.blending = .transparent(opacity: 0.5)
-
-        let radius: Float = 0.025
-        let entity = ModelEntity(mesh: .generateSphere(radius: radius), materials: [blue])
-
-        entity.components.set(InputTargetComponent())
-        entity.components.set(CollisionComponent(shapes: [.generateSphere(radius: radius)]))
-
-        return entity
-    }()
+    @AppStorage("faceCapture") private var faceCapture = true
 
     var body: some View {
-        RealityView { content in
-            content.add(entity)
+        RealityView { content, attachments in
+            // The Persona camera views the user from the view marked with cameraAnchor. Holding it 1 m in front of
+            // the face keeps the Persona face-on for the desktop tracker however the head turns.
+            if let anchorView = attachments.entity(for: "persona_camera") {
+                let head = AnchorEntity(.head)
+                anchorView.position = [0, 0, -1]
+                head.addChild(anchorView)
+                content.add(head)
+            }
+        } attachments: {
+            Attachment(id: "persona_camera") {
+                Text("").cameraAnchor(isActive: faceCapture)
+            }
         }
-        .offset(CGSize(width: dragOffset.width, height: dragOffset.height))
-        .gesture(
-            DragGesture()
-                .targetedToEntity(entity)
-                .onChanged { dragOffset = prevOffset + $0.translation3D }
-                .onEnded { _ in prevOffset = dragOffset }
-        )
         .onAppear {
             appModel.immersiveSpaceState = .open
+            if faceCapture {
+                PersonaCamera.shared.start()
+            }
         }
         .onDisappear {
             appModel.immersiveSpaceState = .closed
+            PersonaCamera.shared.stop()
         }
     }
 }

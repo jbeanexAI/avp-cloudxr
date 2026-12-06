@@ -6,6 +6,14 @@
 	<string>$(PRODUCT_BUNDLE_IDENTIFIER)</string>
 	<key>NSAccessoryTrackingUsageDescription</key>
 	<string>Streams connected game controllers and trackable accessories.</string>
+	<key>NSBonjourServices</key>
+	<array>
+		<string>_alvrface._tcp</string>
+	</array>
+	<key>NSCameraUsageDescription</key>
+	<string>Streams your Persona to the face tracker on your PC.</string>
+	<key>NSLocalNetworkUsageDescription</key>
+	<string>Connects to your PC to stream VR and to serve face tracking.</string>
 	<key>UIApplicationSceneManifest</key>
 	<dict>
 		<key>UIApplicationPreferredDefaultSceneSessionRole</key>
