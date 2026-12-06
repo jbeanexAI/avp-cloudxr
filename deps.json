@@ -1,0 +1,21 @@
+{
+  "comment": "Third-party pieces fetched at build or install time, never committed or republished. NVIDIA's files come straight from NGC to the PC.",
+  "nvidia": {
+    "cloudxr_runtime": {
+      "version": "6.2.3",
+      "file": "CloudXR-6.2.3-Win64-sdk.zip",
+      "url": "https://api.ngc.nvidia.com/v2/resources/org/nvidia/cloudxr-runtime/6.2.3/files?redirect=true&path=CloudXR-6.2.3-Win64-sdk.zip",
+      "sha256": "1d372ae4b8d98dda16b467707067e506a964f2a2a3054de20d66aab5b752fb31"
+    },
+    "stream_manager": {
+      "version": "6.1.0",
+      "file": "Stream-Manager-6.1.0-win64.zip",
+      "url": "https://api.ngc.nvidia.com/v2/resources/org/nvidia/cloudxr-stream-manager/6.1.0/files?redirect=true&path=Stream-Manager-6.1.0-win64.zip",
+      "sha256": "11b13a5b3414094fbaded0cba78844ce1552fc138dfa1f01fe0dee345ac02fe9"
+    }
+  },
+  "submodules": {
+    "vendor/StreamingSession": "apple/StreamingSession 1.1.0 (b8a3b75), the session-management endpoint (Bonjour, QR pairing, starts CloudXR)",
+    "vendor/OpenVR-CloudXR": "mbucchia/OpenVR-CloudXR 1d40058, SteamVR driver that bridges SteamVR to the CloudXR OpenXR runtime"
+  }
+}

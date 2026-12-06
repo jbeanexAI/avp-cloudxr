@@ -1,0 +1,6 @@
+[submodule "vendor/StreamingSession"]
+	path = vendor/StreamingSession
+	url = https://github.com/apple/StreamingSession.git
+[submodule "vendor/OpenVR-CloudXR"]
+	path = vendor/OpenVR-CloudXR
+	url = https://github.com/mbucchia/OpenVR-CloudXR.git

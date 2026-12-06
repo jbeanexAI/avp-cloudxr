@@ -1,0 +1,73 @@
+name: Windows PC components
+
+# Builds Apple's StreamingSession endpoint and the OpenVR-CloudXR SteamVR driver from the pinned submodules and
+# publishes them as release assets, which the PC install script can download without a GitHub login. NVIDIA's CloudXR
+# runtime files are stripped from the driver package; pc/install.ps1 adds them back from NVIDIA's own download.
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - vendor/**
+      - .gitmodules
+      - .github/workflows/windows.yml
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          submodules: true
+
+      - name: Checkout OpenVR-CloudXR's own submodules
+        working-directory: vendor/OpenVR-CloudXR
+        run: git submodule update --init
+
+      - name: Setup DevEnv
+        uses: seanmiddleditch/gha-setup-vsdevenv@v4
+
+      - name: Build StreamingSession endpoint
+        working-directory: vendor/StreamingSession/StreamingSession-WindowsApp
+        run: |
+          nuget restore FoveatedStreamingSample.sln
+          msbuild FoveatedStreamingSample.sln /p:Configuration=Release "/p:Platform=Any CPU" /p:TargetFrameworkVersion=v4.8 /m /v:minimal
+
+      - name: Build OpenVR-CloudXR
+        working-directory: vendor/OpenVR-CloudXR
+        run: |
+          nuget restore driver_cloudxr.sln
+          devenv.com driver_cloudxr.sln /Build "Release|x64"
+
+      - name: Package
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force dist | Out-Null
+          Compress-Archive -Path vendor/StreamingSession/StreamingSession-WindowsApp/bin/Release/* -DestinationPath dist/StreamingSession-Endpoint.zip
+
+          $runtime = Resolve-Path vendor/OpenVR-CloudXR/external/cloudxr/runtime
+          $win64 = "vendor/OpenVR-CloudXR/bin/distribution/bin/win64"
+          Get-ChildItem $runtime -Recurse -File | ForEach-Object {
+            $relative = $_.FullName.Substring($runtime.Path.Length).TrimStart('\', '/')
+            Remove-Item (Join-Path $win64 $relative) -Force -ErrorAction SilentlyContinue
+          }
+          Get-ChildItem $win64 -Recurse -Directory | Sort-Object FullName -Descending |
+            Where-Object { -not (Get-ChildItem $_.FullName -Force) } | Remove-Item
+          Compress-Archive -Path vendor/OpenVR-CloudXR/bin/distribution/* -DestinationPath dist/OpenVR-CloudXR-driver.zip
+
+          Get-ChildItem dist | ForEach-Object { "{0}  {1}" -f (Get-FileHash $_.FullName).Hash.ToLower(), $_.Name } | Set-Content dist/SHA256SUMS.txt
+          Get-Content dist/SHA256SUMS.txt
+
+      - name: Publish release
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $tag = "pc-$(git rev-parse --short HEAD)-r${{ github.run_number }}"
+          $notes = "StreamingSession $(git -C vendor/StreamingSession rev-parse --short HEAD), OpenVR-CloudXR $(git -C vendor/OpenVR-CloudXR rev-parse --short HEAD). NVIDIA CloudXR runtime files are not included; pc/install.ps1 downloads them from NVIDIA."
+          gh release create $tag dist/StreamingSession-Endpoint.zip dist/OpenVR-CloudXR-driver.zip dist/SHA256SUMS.txt --title "PC components $tag" --notes $notes --prerelease

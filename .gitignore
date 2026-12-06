@@ -1,0 +1,11 @@
+# Local signing identity for the visionOS app (team, bundle ID); never committed.
+Override.xcconfig
+# Build output and downloads
+build/
+dist/
+downloads/
+DerivedData/
+.build-check/
+xcuserdata/
+*.xcuserstate
+.DS_Store
