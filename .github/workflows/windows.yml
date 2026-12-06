@@ -10,6 +10,8 @@ on:
     paths:
       - vendor/**
       - .gitmodules
+      - pc/**
+      - deps.json
       - .github/workflows/windows.yml
   workflow_dispatch:
 
@@ -60,8 +62,10 @@ jobs:
             Where-Object { -not (Get-ChildItem $_.FullName -Force) } | Remove-Item
           Compress-Archive -Path vendor/OpenVR-CloudXR/bin/distribution/* -DestinationPath dist/OpenVR-CloudXR-driver.zip
 
-          Get-ChildItem dist | ForEach-Object { "{0}  {1}" -f (Get-FileHash $_.FullName).Hash.ToLower(), $_.Name } | Set-Content dist/SHA256SUMS.txt
-          Get-Content dist/SHA256SUMS.txt
+          Copy-Item pc/*.ps1, deps.json dist
+          $sums = Get-ChildItem dist -File | ForEach-Object { "{0}  {1}" -f (Get-FileHash $_.FullName).Hash.ToLower(), $_.Name }
+          $sums | Set-Content dist/SHA256SUMS.txt
+          $sums
 
       - name: Publish release
         shell: pwsh
@@ -70,4 +74,5 @@ jobs:
         run: |
           $tag = "pc-$(git rev-parse --short HEAD)-r${{ github.run_number }}"
           $notes = "StreamingSession $(git -C vendor/StreamingSession rev-parse --short HEAD), OpenVR-CloudXR $(git -C vendor/OpenVR-CloudXR rev-parse --short HEAD). NVIDIA CloudXR runtime files are not included; pc/install.ps1 downloads them from NVIDIA."
-          gh release create $tag dist/StreamingSession-Endpoint.zip dist/OpenVR-CloudXR-driver.zip dist/SHA256SUMS.txt --title "PC components $tag" --notes $notes --prerelease
+          $assets = (Get-ChildItem dist -File).FullName
+          gh release create $tag @assets --target "${{ github.sha }}" --title "PC components $tag" --notes $notes --prerelease

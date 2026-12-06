@@ -18,9 +18,60 @@ installer adds them from NVIDIA's own download.
 
 ## Build
 
-- PC components: the `Windows PC components` workflow runs on pushes that touch `vendor/` or the workflow, or by hand
-  (Actions → Run workflow). Each run publishes a `pc-<commit>-r<run>` pre-release.
-- visionOS app: see `client/`. Signing identity (team, bundle ID) lives in a git-ignored `Override.xcconfig`.
+- PC components: the `Windows PC components` workflow runs on pushes that touch `vendor/`, `pc/`, `deps.json` or the
+  workflow, or by hand (Actions → Run workflow). Each run publishes a `pc-<commit>-r<run>` pre-release with the two
+  builds, the `pc/` scripts, `deps.json` and `SHA256SUMS.txt`.
+- visionOS app: `client/` (XcodeGen project, visionOS 27). Put the signing identity in a git-ignored
+  `client/Config/Override.xcconfig`:
+
+  ```
+  DEVELOPMENT_TEAM = <team ID>
+  APP_BUNDLE_ID = <your bundle ID>
+  ```
+
+  then `xcodegen generate` in `client/` and run the `AVPStream` scheme on the headset. Automatic signing adds the
+  Foveated Streaming capability to the App ID; it is a standard capability for paid accounts, with no request to Apple.
+
+## Install on the PC
+
+In PowerShell as your normal user:
+
+```powershell
+iwr -UseBasicParsing https://raw.githubusercontent.com/jbeanexAI/avp-cloudxr/main/pc/install.ps1 -OutFile $env:TEMP\avp-install.ps1
+powershell -ExecutionPolicy Bypass -File $env:TEMP\avp-install.ps1
+```
+
+This installs into `C:\avp-cloudxr` (`-Root` to change) from the newest `pc-*` release (`-Tag` to pin one), fetching
+NVIDIA's runtime and Stream Manager from NGC and checking every file's SHA-256. It does not register anything with
+SteamVR, so ALVR keeps working as before. Re-run it to update.
+
+## Switching between ALVR and CloudXR
+
+Both scripts need SteamVR closed and back up `steamvr.vrsettings` before changing it.
+
+- `C:\avp-cloudxr\use-cloudxr.ps1` registers the CloudXR driver and disables ALVR's (`driver_alvr_server.enable =
+  false`). Lighthouse devices and Space Calibrator stay as they are.
+- `C:\avp-cloudxr\use-alvr.ps1` unregisters the CloudXR driver and re-enables ALVR's.
+
+To stream with CloudXR:
+
+1. Start `C:\avp-cloudxr\endpoint\FoveatedStreamingSample.exe`. Allow it and CloudXR through Windows Firewall on
+   private networks when asked. It warns that the active OpenXR runtime isn't CloudXR: ignore that and don't press
+   Fix, which would switch every OpenXR app on the PC to CloudXR. The SteamVR driver loads CloudXR from its own folder.
+2. Open AVP Stream on the headset and connect (QR pairing the first time).
+3. Start SteamVR.
+
+Space Calibrator needs its own calibration in this mode, since CloudXR's tracking origin isn't ALVR's.
+
+## Face tracking
+
+While streaming, AVP Stream serves the Persona camera the same way the ALVR fork's face capture does (port 9960,
+Bonjour `_alvrface._tcp`), so the desktop face tracker and VRCFaceTracking work unchanged. Toggle it in the Face tab.
+
+## Status
+
+Builds: the PC components (CI) and the visionOS app (`xcodebuild`, unsigned) build. Not yet run end to end on a PC and
+headset.
 
 ## Licenses
 
