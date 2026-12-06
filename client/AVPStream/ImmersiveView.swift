@@ -2,6 +2,7 @@
 
 import SwiftUI
 import RealityKit
+import AVKit
 
 struct ImmersiveView: View {
     @Environment(AppModel.self) var appModel
